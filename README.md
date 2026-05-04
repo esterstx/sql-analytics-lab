@@ -6,7 +6,7 @@ A ideia é registrar meu progresso de forma organizada, mostrando na prática co
 
 ## Objetivo
 
-Aprender SQL com foco em análise de dados, modelagem de bancos relacionais e construção de consultas que ajudem a responder perguntas e solucionar situações do dia a dia.
+Aprender SQL com foco em análise de dados, modelagem de bancos relacionais e construção de consultas que ajudem a responder perguntas e solucionar situações.
 
 ## Conteúdos estudados
 
@@ -26,17 +26,6 @@ Aprender SQL com foco em análise de dados, modelagem de bancos relacionais e co
 Este espaço serve como documentação da minha jornada de aprendizado, reunindo exercícios, anotações e práticas realizadas ao longo do estudo de SQL.
 
 Além de reforçar o conteúdo, o repositório também funciona como portfólio, mostrando minha evolução e minha capacidade de aplicar a linguagem em situações reais.
-
-## Evolução esperada
-
-Com o tempo, a ideia é avançar para temas como:
-
-- Funções agregadas
-- Subconsultas
-- Views
-- Índices
-- Normalização de dados
-- Otimização de consultas
 
 ## Considerações finais
 
