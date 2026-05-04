@@ -1,0 +1,25 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Arquivos temporários
+*.tmp
+*.log
+
+# Bancos locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Ambiente Python, caso use futuramente
+venv/
+.env
+__pycache__/
+*.pyc
+
+# Dados sensíveis
+*.env
+.env.local
