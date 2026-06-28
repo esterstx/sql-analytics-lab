@@ -1,28 +1,24 @@
--- Aula 01: Criação de banco, tabela, inserção e consultas básicas
+-- Módulo 01 | Fundamentos de SQL
 -- Projeto: AuraTech
--- Objetivo: praticar os primeiros comandos SQL
+-- Objetivo: criar uma base simples de produtos para praticar comandos essenciais de SQL,
+-- incluindo criação de tabela, inserção de dados, consultas, filtros, ordenação,
+-- atualização, remoção e funções agregadas.
 
--- Criação do banco de dados AuraTech
 CREATE DATABASE AuraTech;
 
--- Seleção do banco de dados AuraTech
 USE AuraTech;
 
--- Criação da tabela Produto
+-- Estrutura inicial da tabela de produtos
 CREATE TABLE Produto (
-    id_produto INT,
-    nome VARCHAR(30),
-    preco DOUBLE,
-    descricao TEXT
+id_produto INT PRIMARY KEY,
+nome VARCHAR(50),
+preco DECIMAL(10,2),
+descricao TEXT
 );
 
--- Visualização da estrutura da tabela Produto
 DESC Produto;
 
--- Selecionando todos os dados da tabela Produto
-SELECT * FROM Produto;
-
--- Inserindo dados na tabela Produto
+-- Cadastro de produtos para simular uma pequena base de dados
 INSERT INTO Produto
 (id_produto, nome, preco, descricao)
 VALUES
@@ -32,89 +28,80 @@ VALUES
 (4, 'RTX 4080', 1199.99, 'Placa Nvidia'),
 (5, 'RX 7900 XT', 899.99, 'Placa AMD');
 
--- Consultando todos os produtos
-SELECT * FROM Produto;
+-- Consulta geral da base
+SELECT *
+FROM Produto;
 
--- Selecionando apenas nome e preço
+-- Seleção de campos específicos para análise rápida
 SELECT nome, preco
 FROM Produto;
 
--- Buscando um produto específico pelo nome
+-- Filtros por nome, preço e descrição
 SELECT *
 FROM Produto
 WHERE nome = 'RTX 4090';
 
--- Buscando produtos com preço acima de 1000
 SELECT *
 FROM Produto
 WHERE preco > 1000;
 
--- Buscando produtos com preço abaixo de 1000
 SELECT *
 FROM Produto
 WHERE preco < 1000;
 
--- Buscando produtos da Nvidia
 SELECT *
 FROM Produto
 WHERE descricao = 'Placa Nvidia';
 
--- Buscando produtos que tenham AMD na descrição
 SELECT *
 FROM Produto
 WHERE descricao LIKE '%AMD%';
 
--- Ordenando produtos do menor para o maior preço
+-- Ordenação dos produtos por preço
 SELECT *
 FROM Produto
 ORDER BY preco ASC;
 
--- Ordenando produtos do maior para o menor preço
 SELECT *
 FROM Produto
 ORDER BY preco DESC;
 
--- Buscando placas Nvidia com preço acima de 1000
+-- Combinação de condições usando operadores lógicos
 SELECT *
 FROM Produto
 WHERE descricao = 'Placa Nvidia'
 AND preco > 1000;
 
--- Buscando produtos AMD ou Intel
 SELECT *
 FROM Produto
 WHERE descricao LIKE '%AMD%'
 OR descricao LIKE '%Intel%';
 
--- Atualizando o preço de um produto específico
+-- Atualização de registro
 UPDATE Produto
 SET preco = 2599.99
 WHERE id_produto = 1;
 
--- Conferindo a alteração
 SELECT *
 FROM Produto
 WHERE id_produto = 1;
 
--- Deletando um produto específico
+-- Remoção de registro
 DELETE FROM Produto
 WHERE id_produto = 5;
 
--- Conferindo os dados após o DELETE
-SELECT * FROM Produto;
+SELECT *
+FROM Produto;
 
--- Contando a quantidade de produtos
+-- Indicadores básicos da base de produtos
 SELECT COUNT(*) AS total_produtos
 FROM Produto;
 
--- Consultando o maior preço
 SELECT MAX(preco) AS maior_preco
 FROM Produto;
 
--- Consultando o menor preço
 SELECT MIN(preco) AS menor_preco
 FROM Produto;
 
--- Consultando o preço médio dos produtos
 SELECT AVG(preco) AS preco_medio
 FROM Produto;
