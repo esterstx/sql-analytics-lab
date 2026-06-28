@@ -1,42 +1,59 @@
+-- =====================================================
 -- Módulo 01 | Fundamentos de SQL
 -- Projeto: AuraTech
--- Objetivo: criar uma base simples de produtos para praticar comandos essenciais de SQL,
--- incluindo criação de tabela, inserção de dados, consultas, filtros, ordenação,
--- atualização, remoção e funções agregadas.
+-- Objetivo: criar uma base simples de produtos para praticar comandos essenciais.
+-- Dialeto: MySQL 8.0+
+-- =====================================================
 
-CREATE DATABASE AuraTech;
+-- 1. CRIAR BANCO DE DADOS
+CREATE DATABASE IF NOT EXISTS AuraTech;
 
+-- 2. SELECIONAR BANCO DE DADOS
 USE AuraTech;
 
--- Estrutura inicial da tabela de produtos
-CREATE TABLE Produto (
-id_produto INT PRIMARY KEY,
-nome VARCHAR(50),
-preco DECIMAL(10,2),
-descricao TEXT
+-- 3. CONFIRMAR BANCO ATIVO
+SELECT DATABASE();
+
+-- 4. CRIAR TABELA DE PRODUTOS
+CREATE TABLE IF NOT EXISTS Produto (
+    id_produto INT PRIMARY KEY,
+    nome VARCHAR(50),
+    preco DECIMAL(10,2),
+    descricao TEXT
 );
 
-DESC Produto;
+-- 5. VERIFICAR TABELAS EXISTENTES
+SHOW TABLES;
 
--- Cadastro de produtos para simular uma pequena base de dados
+-- 6. VER ESTRUTURA DA TABELA
+DESCRIBE Produto;
+
+-- 7. INSERÇÃO INICIAL DE PRODUTOS
+-- Caso o produto já exista, os dados serão atualizados.
 INSERT INTO Produto
-(id_produto, nome, preco, descricao)
+    (id_produto, nome, preco, descricao)
 VALUES
-(1, 'RTX 4090', 2500.99, 'Placa Nvidia'),
-(2, 'Ryzen 9 7950X', 999.99, 'Processador AMD'),
-(3, 'i9 13900K', 899.99, 'Processador Intel'),
-(4, 'RTX 4080', 1199.99, 'Placa Nvidia'),
-(5, 'RX 7900 XT', 899.99, 'Placa AMD');
+    (1, 'RTX 4090', 2500.99, 'Placa Nvidia'),
+    (2, 'Ryzen 9 7950X', 999.99, 'Processador AMD'),
+    (3, 'i9 13900K', 899.99, 'Processador Intel'),
+    (4, 'RTX 4080', 1199.99, 'Placa Nvidia'),
+    (5, 'RX 7900 XT', 899.99, 'Placa AMD')
+ON DUPLICATE KEY UPDATE
+    nome = VALUES(nome),
+    preco = VALUES(preco),
+    descricao = VALUES(descricao);
 
--- Consulta geral da base
+-- 8. CONSULTA GERAL DA BASE
 SELECT *
 FROM Produto;
 
--- Seleção de campos específicos para análise rápida
-SELECT nome, preco
+-- 9. SELEÇÃO DE CAMPOS ESPECÍFICOS PARA ANÁLISE RÁPIDA
+SELECT
+    nome,
+    preco
 FROM Produto;
 
--- Filtros por nome, preço e descrição
+-- 10. FILTROS POR NOME, PREÇO E DESCRIÇÃO
 SELECT *
 FROM Produto
 WHERE nome = 'RTX 4090';
@@ -57,7 +74,7 @@ SELECT *
 FROM Produto
 WHERE descricao LIKE '%AMD%';
 
--- Ordenação dos produtos por preço
+-- 11. ORDENAÇÃO DOS PRODUTOS POR PREÇO
 SELECT *
 FROM Produto
 ORDER BY preco ASC;
@@ -66,7 +83,7 @@ SELECT *
 FROM Produto
 ORDER BY preco DESC;
 
--- Combinação de condições usando operadores lógicos
+-- 12. COMBINAÇÃO DE CONDIÇÕES USANDO OPERADORES LÓGICOS
 SELECT *
 FROM Produto
 WHERE descricao = 'Placa Nvidia'
@@ -77,7 +94,7 @@ FROM Produto
 WHERE descricao LIKE '%AMD%'
 OR descricao LIKE '%Intel%';
 
--- Atualização de registro
+-- 13. ATUALIZAÇÃO DE REGISTRO
 UPDATE Produto
 SET preco = 2599.99
 WHERE id_produto = 1;
@@ -86,14 +103,14 @@ SELECT *
 FROM Produto
 WHERE id_produto = 1;
 
--- Remoção de registro
+-- 14. REMOÇÃO DE REGISTRO
 DELETE FROM Produto
 WHERE id_produto = 5;
 
 SELECT *
 FROM Produto;
 
--- Indicadores básicos da base de produtos
+-- 15. INDICADORES BÁSICOS DA BASE DE PRODUTOS
 SELECT COUNT(*) AS total_produtos
 FROM Produto;
 
