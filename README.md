@@ -27,7 +27,7 @@ Os exercícios iniciais usam MySQL 8. O case também pode ser reproduzido localm
 ```bash
 python validate_case.py
 ```
-
+sql mysql data-analysis data-analytics business-intelligence data-quality window-functions
 O validador cria um banco em memória, executa os scripts e confere os principais resultados. A execução em MySQL ainda não foi validada neste ambiente.
 
 Para rodar no MySQL Workbench, siga a ordem dos arquivos indicada na documentação do case.
