@@ -29,39 +29,39 @@ FROM Produto;
 -- Útil quando preciso conferir os dados de um item individual.
 SELECT * 
 FROM Produto
-where nome = 'RTX 4090';
+WHERE nome = 'RTX 4090';
 
 -- Produtos com preço acima de 1000.
 -- Aqui começo a filtrar produtos de maior valor.
-SELECT *
+SELECT
     nome,
     preco,
     descricao
-from produto
-where preco > 1000;
+FROM Produto
+WHERE preco > 1000;
 
 -- Produtos com preço abaixo de 1000.
 -- Essa consulta ajuda a separar os produtos mais acessíveis.
-SELECT *
+SELECT
     nome,
     preco,
     descricao
-from produto
-where preco < 1000;
+FROM Produto
+WHERE preco < 1000;
 
 -- Produtos com preço entre 900 e 2000.
 -- Uso BETWEEN quando quero analisar uma faixa de valores.
-SELECT *
+SELECT
     nome,
     preco,
     descricao
-from produto
-where preco between 900 and 2000;
+FROM Produto
+WHERE preco between 900 and 2000;
 
--- busca por produtos que contenham a palavra 'Placa' na descrição.
-SELECT *
+-- Buscando produtos pelo nome em uma lista de opções.
+SELECT
     nome,
     preco,
     descricao
-from produto
-where nome in ('RTX 4090', 'RTX 4080', 'RX 7900 XT');   
+FROM Produto
+WHERE nome in ('RTX 4090', 'RTX 4080', 'RX 7900 XT');   

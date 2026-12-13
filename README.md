@@ -1,32 +1,35 @@
-# Estudos de SQL
+# SQL Analytics Lab
 
-Este repositório reúne minha evolução nos estudos de SQL, desde os primeiros passos com criação de bancos e tabelas até consultas mais completas, relacionamentos entre tabelas e projetos práticos.
+Comecei este repositório com exercícios de criação de tabelas e filtros. Hoje, o foco é usar SQL para responder perguntas de negócio e conferir a qualidade dos dados antes de calcular indicadores.
 
-A ideia é registrar meu progresso de forma organizada, mostrando na prática como o SQL pode ser usado para modelar dados, consultar informações e resolver problemas reais.
+## Conteúdo
 
-## Objetivo
+| Pasta | O que tem |
+| --- | --- |
+| [01-fundamentos](01-fundamentos/) | Exercícios iniciais de MySQL: DDL, DML, filtros e agregações. |
+| [02-case-vendas](02-case-vendas/) | Análise de vendas, receita, ticket médio, canais, produtos e recorrência de clientes. |
 
-Aprender SQL com foco em análise de dados, modelagem de bancos relacionais e construção de consultas que ajudem a responder perguntas e solucionar situações.
+## Case de vendas
 
-## Conteúdos estudados
+Uma base fictícia de uma loja de eletrônicos, com quatro tabelas relacionadas. O case começa pela modelagem e pela conferência dos registros, depois passa para seis perguntas analíticas.
 
-- Criação de bancos de dados
-- Criação de tabelas
-- Tipos de dados
-- Chaves primárias
-- Inserção de registros
-- Consultas com `SELECT`
-- Filtros com `WHERE`
-- Relacionamentos entre tabelas
-- `JOIN`s
-- Projetos práticos
+- Como evoluiu a receita ao longo dos meses?
+- Quais canais concentram receita e pedidos concluídos?
+- Quais produtos vendem mais dentro de cada categoria?
+- Quantos clientes retornaram para comprar novamente?
 
-## Propósito do repositório
+As consultas usam JOIN, GROUP BY, HAVING, CASE, CTEs, LAG, DENSE_RANK e tratamento de valores nulos. Os resultados e as limitações da análise estão na [documentação do case](02-case-vendas/README.md).
 
-Este espaço serve como documentação da minha jornada de aprendizado, reunindo exercícios, anotações e práticas realizadas ao longo do estudo de SQL.
+## Executar
 
-Além de reforçar o conteúdo, o repositório também funciona como portfólio, mostrando minha evolução e minha capacidade de aplicar a linguagem em situações reais.
+Os exercícios iniciais usam MySQL 8. O case também pode ser reproduzido localmente com Python 3.10+ e SQLite, sem instalar dependências:
 
-## Considerações finais
+```bash
+python validate_case.py
+```
 
-Este repositório representa uma etapa importante do meu aprendizado em banco de dados e análise de dados. Cada exercício e projeto prático contribui para uma base mais sólida em SQL e para uma compreensão melhor de como os dados se relacionam na prática.
+O validador cria um banco em memória, executa os scripts e confere os principais resultados. A execução em MySQL ainda não foi validada neste ambiente.
+
+Para rodar no MySQL Workbench, siga a ordem dos arquivos indicada na documentação do case.
+
+Os dados são simulados para estudo.
