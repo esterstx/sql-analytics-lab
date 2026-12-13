@@ -13,6 +13,7 @@ SELECT COUNT(*) AS completed_orders,
 FROM order_totals;
 
 -- 2. Receita mensal e variação em relação ao mês anterior observado.
+-- LAG retorna NULL no primeiro mês, pois não existe uma referência anterior.
 WITH monthly AS (
     SELECT SUBSTR(o.order_date, 1, 7) AS month,
            SUM(i.quantity * i.unit_price) AS revenue
